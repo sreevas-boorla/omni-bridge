@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: omni-bridge-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - MOCK_API_URL=http://mock-apis:3001
+    depends_on:
+      mock-apis:
+        condition: service_healthy
+    networks:
+      - omni-bridge-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: omni-bridge-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - omni-bridge-network
+
+  mock-apis:
+    build:
+      context: ./mock-apis
+      dockerfile: Dockerfile
+    container_name: omni-bridge-mock-apis
+    ports:
+      - "3001:3001"
+    networks:
+      - omni-bridge-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  omni-bridge-network:
+    driver: bridge

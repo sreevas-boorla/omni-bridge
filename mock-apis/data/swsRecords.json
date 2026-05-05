@@ -1,0 +1,53 @@
+[
+  {
+    "application_ref": "SWS-2024-KA-000142",
+    "citizen_full_name": "Rajesh Kumar Singh",
+    "date_of_birth": "1990-08-15",
+    "parent_guardian_name": "Suresh Kumar Singh",
+    "residential_address": "42, MG Road, 3rd Cross, Jayanagar, Bangalore - 560041",
+    "district_id": 572,
+    "taluk_name": "Bangalore South",
+    "survey_number": "SY-142/3A",
+    "land_area_hectares": 1.012,
+    "submission_date": "2024-01-10T10:30:00Z",
+    "current_status": "under_verification",
+    "mobile_number": "+919876543210",
+    "aadhaar_masked": "XXXX-XXXX-4523",
+    "service_type": "land_mutation",
+    "department_code": "REV-KA"
+  },
+  {
+    "application_ref": "SWS-2024-KA-000143",
+    "citizen_full_name": "Priya Devi Sharma",
+    "date_of_birth": "1985-03-22",
+    "parent_guardian_name": "Mohan Lal Sharma",
+    "residential_address": "15, 2nd Main, Koramangala, Bangalore - 560034",
+    "district_id": 572,
+    "taluk_name": "Bangalore South",
+    "survey_number": "SY-88/1B",
+    "land_area_hectares": 0.708,
+    "submission_date": "2024-01-15T14:15:00Z",
+    "current_status": "approved",
+    "mobile_number": "+919988776655",
+    "aadhaar_masked": "XXXX-XXXX-7891",
+    "service_type": "land_mutation",
+    "department_code": "REV-KA"
+  },
+  {
+    "application_ref": "SWS-2024-KA-000144",
+    "citizen_full_name": "Mohammed Imran Khan",
+    "date_of_birth": "1978-11-05",
+    "parent_guardian_name": "Abdul Khan",
+    "residential_address": "78, Commercial Street, Shivajinagar, Bangalore - 560051",
+    "district_id": 572,
+    "taluk_name": "Bangalore North",
+    "survey_number": "SY-201/7C",
+    "land_area_hectares": 2.024,
+    "submission_date": "2024-01-20T09:45:00Z",
+    "current_status": "pending_documents",
+    "mobile_number": "+918765432109",
+    "aadhaar_masked": "XXXX-XXXX-3456",
+    "service_type": "land_mutation",
+    "department_code": "REV-KA"
+  }
+]

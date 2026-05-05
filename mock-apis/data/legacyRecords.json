@@ -1,0 +1,47 @@
+[
+  {
+    "ApplicationID": "KA-LAND-2024-00142",
+    "ApplicantName": "Rajesh Kumar Singh",
+    "DOB": "15/08/1990",
+    "FatherName": "Suresh Kumar Singh",
+    "Address": "42, MG Road, 3rd Cross, Jayanagar",
+    "DistrictCode": 572,
+    "TalukaName": "Bangalore South",
+    "LandSurveyNumber": "SY-142/3A",
+    "LandAreaAcres": 2.5,
+    "ApplicationDate": "10/01/2024",
+    "Status": "PENDING_VERIFICATION",
+    "MobileNo": "9876543210",
+    "AadhaarLast4": "4523"
+  },
+  {
+    "ApplicationID": "KA-LAND-2024-00143",
+    "ApplicantName": "Priya Devi Sharma",
+    "DOB": "22/03/1985",
+    "FatherName": "Mohan Lal Sharma",
+    "Address": "15, 2nd Main, Koramangala, Bangalore",
+    "DistrictCode": 572,
+    "TalukaName": "Bangalore South",
+    "LandSurveyNumber": "SY-88/1B",
+    "LandAreaAcres": 1.75,
+    "ApplicationDate": "15/01/2024",
+    "Status": "APPROVED",
+    "MobileNo": "9988776655",
+    "AadhaarLast4": "7891"
+  },
+  {
+    "ApplicationID": "KA-LAND-2024-00144",
+    "ApplicantName": "Mohammed Imran Khan",
+    "DOB": "05/11/1978",
+    "FatherName": "Abdul Khan",
+    "Address": "78, Commercial Street, Shivajinagar",
+    "DistrictCode": 572,
+    "TalukaName": "Bangalore North",
+    "LandSurveyNumber": "SY-201/7C",
+    "LandAreaAcres": 5.0,
+    "ApplicationDate": "20/01/2024",
+    "Status": "PENDING_DOCUMENTATION",
+    "MobileNo": "8765432109",
+    "AadhaarLast4": "3456"
+  }
+]
