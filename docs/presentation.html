@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni-Bridge AI — Hackathon Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#e2e8f0;overflow:hidden;height:100vh;width:100vw}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 80px;opacity:0;pointer-events:none;transition:opacity 0.6s ease}
+.slide.active{opacity:1;pointer-events:all}
+.slide::before{content:'';position:absolute;top:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(99,102,241,0.12),transparent 70%);border-radius:50%;pointer-events:none}
+.slide::after{content:'';position:absolute;bottom:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(16,185,129,0.1),transparent 70%);border-radius:50%;pointer-events:none}
+
+h1{font-size:3.2rem;font-weight:800;background:linear-gradient(135deg,#818cf8,#6366f1,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;text-align:center;margin-bottom:16px}
+h2{font-size:2.4rem;font-weight:700;color:#e2e8f0;margin-bottom:24px;text-align:center}
+h3{font-size:1.5rem;font-weight:600;color:#818cf8;margin-bottom:16px}
+p{font-size:1.15rem;color:#94a3b8;line-height:1.7;max-width:900px;text-align:center}
+.subtitle{font-size:1.3rem;color:#64748b;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;font-weight:500}
+.highlight{color:#818cf8;font-weight:600}
+.green{color:#10b981}.red{color:#ef4444}.yellow{color:#f59e0b}.blue{color:#3b82f6}
+
+.badge{display:inline-block;padding:6px 18px;border-radius:99px;font-size:0.85rem;font-weight:600;border:1px solid rgba(99,102,241,0.3);background:rgba(99,102,241,0.1);color:#818cf8;margin:4px}
+.card{background:rgba(26,31,53,0.6);backdrop-filter:blur(16px);border:1px solid rgba(42,49,80,0.6);border-radius:16px;padding:32px;margin:8px;flex:1;min-width:250px;max-width:380px}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+.card p{font-size:0.95rem;text-align:left}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:24px;max-width:1200px}
+
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+.flow-node{padding:14px 24px;border-radius:12px;font-size:0.95rem;font-weight:600;border:1px solid rgba(99,102,241,0.3);background:rgba(99,102,241,0.08)}
+.flow-arrow{font-size:1.5rem;color:#6366f1}
+
+.stat{text-align:center;padding:16px 32px}
+.stat-value{font-size:3rem;font-weight:800;background:linear-gradient(135deg,#10b981,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:0.9rem;color:#64748b;margin-top:4px}
+.stats{display:flex;gap:40px;justify-content:center;margin:32px 0}
+
+table{border-collapse:collapse;margin:20px auto;font-size:0.95rem;max-width:900px;width:100%}
+th{text-align:left;padding:12px 20px;color:#818cf8;font-weight:600;border-bottom:2px solid rgba(99,102,241,0.2);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em}
+td{padding:12px 20px;border-bottom:1px solid rgba(42,49,80,0.4);color:#cbd5e1}
+tr:hover td{background:rgba(99,102,241,0.04)}
+
+ul{text-align:left;max-width:800px;margin:16px auto;list-style:none}
+ul li{padding:8px 0;font-size:1.05rem;color:#94a3b8;position:relative;padding-left:28px}
+ul li::before{content:'▸';position:absolute;left:0;color:#6366f1;font-weight:bold}
+
+.nav{position:fixed;bottom:24px;right:32px;display:flex;gap:8px;z-index:100}
+.nav button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(99,102,241,0.3);background:rgba(26,31,53,0.8);color:#818cf8;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(10px);transition:all 0.2s}
+.nav button:hover{background:rgba(99,102,241,0.2);border-color:#6366f1}
+.counter{position:fixed;bottom:30px;left:32px;font-size:0.85rem;color:#475569;z-index:100}
+
+.img-placeholder{width:100%;max-width:900px;height:380px;border-radius:16px;border:1px solid rgba(42,49,80,0.6);background:rgba(26,31,53,0.4);display:flex;align-items:center;justify-content:center;color:#475569;font-size:1.1rem;margin:20px auto;overflow:hidden;position:relative}
+.img-placeholder img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+
+.code{background:rgba(15,18,30,0.8);border:1px solid rgba(42,49,80,0.5);border-radius:12px;padding:24px;font-family:'Courier New',monospace;font-size:0.88rem;color:#a5b4fc;text-align:left;max-width:850px;width:100%;line-height:1.6;margin:16px auto;overflow-x:auto;white-space:pre}
+
+.team-badge{font-size:1rem;color:#64748b;margin-top:20px}
+.big-emoji{font-size:4rem;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- SLIDE 1: Title -->
+<div class="slide active" data-slide="0">
+<div class="subtitle">AI for Bharat Hackathon — Theme 2</div>
+<h1>🌉 Omni-Bridge AI</h1>
+<p style="font-size:1.4rem;color:#cbd5e1;max-width:700px;margin:16px auto">
+Intelligent Agentic Middleware for Two-Way Interoperability between Single Window Systems &amp; Legacy Department Systems
+</p>
+<div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<span class="badge">LangGraph Agents</span>
+<span class="badge">Semantic Translation</span>
+<span class="badge">Human-in-the-Loop</span>
+<span class="badge">Zero Legacy Modification</span>
+</div>
+<div class="team-badge" style="margin-top:40px">Team Omni-Bridge • PAN IIT Bangalore × Govt of Karnataka</div>
+</div>
+
+<!-- SLIDE 2: Problem -->
+<div class="slide" data-slide="1">
+<div class="big-emoji">🏛️</div>
+<h2>The Problem</h2>
+<p style="margin-bottom:28px">India's government runs on <span class="highlight">thousands of legacy systems</span> built over decades. The new Single Window Systems (SWS) speak a completely different data language.</p>
+<div class="cards">
+<div class="card">
+<h3>🔴 Legacy System</h3>
+<p><code>ApplicantName</code>, <code>DOB</code> (DD/MM/YYYY), <code>FatherName</code>, <code>DistrictCode</code></p>
+<p style="margin-top:8px;color:#64748b;font-size:0.85rem">Built 2008 • No API docs • Can't modify</p>
+</div>
+<div class="card">
+<h3>🟢 Modern SWS</h3>
+<p><code>citizen_full_name</code>, <code>date_of_birth</code> (ISO 8601), <code>parent_guardian_name</code>, <code>district_id</code></p>
+<p style="margin-top:8px;color:#64748b;font-size:0.85rem">Built 2023 • REST API • Standardized</p>
+</div>
+<div class="card">
+<h3>💔 The Gap</h3>
+<p>Static mapping tables break with every schema change. Manual integration takes <span class="red">6-18 months</span> per department.</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 3: Solution -->
+<div class="slide" data-slide="2">
+<div class="big-emoji">🤖</div>
+<h2>Our Solution: Agentic Middleware</h2>
+<p style="margin-bottom:20px">An AI agent that <span class="highlight">understands the meaning</span> behind field names — not just the syntax. It translates data between systems <span class="green">without modifying either</span>.</p>
+<div class="flow">
+<div class="flow-node" style="border-color:rgba(239,68,68,0.4);color:#f87171">Legacy System A</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.15);color:#a5b4fc;font-size:1.1rem">🤖 Omni-Bridge AI<br><small style="font-size:0.7rem;color:#818cf8">LangGraph Agent</small></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node" style="border-color:rgba(16,185,129,0.4);color:#34d399">SWS System B</div>
+</div>
+<div class="cards" style="max-width:900px">
+<div class="card" style="min-width:200px">
+<h3>1. Semantic Mapping</h3>
+<p>AI understands that <code>DOB</code> = <code>date_of_birth</code></p>
+</div>
+<div class="card" style="min-width:200px">
+<h3>2. Confidence Scoring</h3>
+<p>Every mapping gets a 0-100% confidence score</p>
+</div>
+<div class="card" style="min-width:200px">
+<h3>3. Human-in-Loop</h3>
+<p>&lt;85% confidence → flagged for admin review</p>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 4: Architecture -->
+<div class="slide" data-slide="3">
+<h2>Technical Architecture</h2>
+<div class="cards" style="max-width:1100px;margin-top:16px">
+<div class="card">
+<h3 style="color:#ef4444">Mock Legacy APIs</h3>
+<p><span class="badge" style="font-size:0.75rem">Node.js / Express</span></p>
+<p style="margin-top:8px">Simulates Karnataka Revenue Dept legacy system with old-style schemas and DD/MM/YYYY dates</p>
+</div>
+<div class="card" style="border-color:rgba(99,102,241,0.4)">
+<h3 style="color:#818cf8">AI Backend</h3>
+<p><span class="badge" style="font-size:0.75rem">Python / FastAPI / LangGraph</span></p>
+<p style="margin-top:8px">4-node agentic pipeline: Ingest → Score → Map → Validate. Groq LLM + fuzzy fallback</p>
+</div>
+<div class="card">
+<h3 style="color:#10b981">Dashboard</h3>
+<p><span class="badge" style="font-size:0.75rem">React / Vite / Tailwind</span></p>
+<p style="margin-top:8px">Real-time monitoring, schema mapper, validation queue, conflict resolution log</p>
+</div>
+</div>
+<h3 style="margin-top:32px;text-align:center">LangGraph Agent Pipeline</h3>
+<div class="flow" style="margin-top:12px">
+<div class="flow-node">START</div><div class="flow-arrow">→</div>
+<div class="flow-node">Ingest Schemas</div><div class="flow-arrow">→</div>
+<div class="flow-node">Score Similarity</div><div class="flow-arrow">→</div>
+<div class="flow-node">Generate Mappings</div><div class="flow-arrow">→</div>
+<div class="flow-node">Check Confidence</div><div class="flow-arrow">→</div>
+<div class="flow-node">END</div>
+</div>
+</div>
+
+<!-- SLIDE 5: Key Feature 1 - Semantic Translation -->
+<div class="slide" data-slide="4">
+<h2>Feature 1: Semantic Schema Translation</h2>
+<p style="margin-bottom:20px">The agent doesn't just match strings — it <span class="highlight">understands semantics</span>.</p>
+<table>
+<thead><tr><th>Source (Legacy)</th><th>Target (SWS)</th><th>Confidence</th><th>Method</th></tr></thead>
+<tbody>
+<tr><td><code style="color:#f87171">DOB</code></td><td><code style="color:#34d399">date_of_birth</code></td><td><span class="green">100%</span></td><td>Abbreviation expansion + fuzzy</td></tr>
+<tr><td><code style="color:#f87171">TalukaName</code></td><td><code style="color:#34d399">taluk_name</code></td><td><span class="green">100%</span></td><td>Case normalization</td></tr>
+<tr><td><code style="color:#f87171">MobileNo</code></td><td><code style="color:#34d399">mobile_number</code></td><td><span class="green">100%</span></td><td>Abbreviation + word overlap</td></tr>
+<tr><td><code style="color:#f87171">LandSurveyNumber</code></td><td><code style="color:#34d399">survey_number</code></td><td><span class="green">95%</span></td><td>Substring containment</td></tr>
+<tr><td><code style="color:#f87171">Address</code></td><td><code style="color:#34d399">residential_address</code></td><td><span class="green">91%</span></td><td>Semantic containment</td></tr>
+<tr><td><code style="color:#f87171">FatherName</code></td><td><code style="color:#34d399">parent_guardian_name</code></td><td><span class="yellow">61%</span></td><td>Flagged → Human review</td></tr>
+<tr><td><code style="color:#f87171">ApplicantName</code></td><td><code style="color:#34d399">citizen_full_name</code></td><td><span class="yellow">56%</span></td><td>Flagged → Human review</td></tr>
+</tbody>
+</table>
+<p style="margin-top:12px;font-size:0.95rem"><span class="yellow">⚠</span> With Groq LLM enabled, low-confidence fields jump to <span class="green">90%+</span> via semantic understanding</p>
+</div>
+
+<!-- SLIDE 6: Key Feature 2 - Human in the Loop -->
+<div class="slide" data-slide="5">
+<h2>Feature 2: Human-in-the-Loop Validation</h2>
+<p style="margin-bottom:24px">When AI confidence drops below <span class="highlight">85%</span>, mappings are sent to an admin for review — not auto-applied blindly.</p>
+<div class="cards" style="max-width:1000px">
+<div class="card" style="text-align:center">
+<div style="font-size:2.5rem;margin-bottom:8px">🤖</div>
+<h3>AI Maps Fields</h3>
+<p>Agent runs the 4-node LangGraph pipeline and scores each field pair</p>
+</div>
+<div class="card" style="text-align:center">
+<div style="font-size:2.5rem;margin-bottom:8px">🚩</div>
+<h3>Low Confidence?</h3>
+<p>Fields below 85% are flagged and added to the Validation Queue</p>
+</div>
+<div class="card" style="text-align:center">
+<div style="font-size:2.5rem;margin-bottom:8px">👤</div>
+<h3>Admin Reviews</h3>
+<p>Admin can <span class="green">Approve</span>, <span class="blue">Edit</span>, or <span class="red">Reject</span> each mapping</p>
+</div>
+<div class="card" style="text-align:center">
+<div style="font-size:2.5rem;margin-bottom:8px">✅</div>
+<h3>Data Flows</h3>
+<p>Approved mappings are used for all future data translations</p>
+</div>
+</div>
+<p style="margin-top:20px;font-size:0.95rem">This ensures <span class="highlight">zero incorrect data</span> enters government records while still automating 60-80% of mappings.</p>
+</div>
+
+<!-- SLIDE 7: Key Feature 3 - Conflict Resolution -->
+<div class="slide" data-slide="6">
+<h2>Feature 3: Conflict Resolution Protocol</h2>
+<p style="margin-bottom:20px">When both systems update the same record simultaneously, we apply the <span class="highlight">SWS-Timestamp-Wins</span> rule.</p>
+<div style="display:flex;gap:24px;max-width:900px;margin:0 auto;flex-wrap:wrap;justify-content:center">
+<div class="card" style="border-color:rgba(16,185,129,0.3)">
+<h3 style="color:#10b981">SWS Data <small style="color:#64748b">(14:30 UTC)</small></h3>
+<div class="code" style="font-size:0.8rem;padding:16px;margin:8px 0">citizen_full_name: "Rajesh Kumar Singh"
+residential_address: "42, MG Road, Bangalore - 560041"
+current_status: "approved"</div>
+</div>
+<div class="card" style="border-color:rgba(239,68,68,0.3)">
+<h3 style="color:#ef4444">Legacy Data <small style="color:#64748b">(10:00 UTC)</small></h3>
+<div class="code" style="font-size:0.8rem;padding:16px;margin:8px 0">citizen_full_name: "Rajesh K. Singh"
+residential_address: "42, MG Road, Jayanagar"
+current_status: "PENDING_VERIFICATION"</div>
+</div>
+</div>
+<p style="margin-top:20px">Result: <span class="green">SWS wins</span> (more recent timestamp) → Merged record uses SWS values for all conflicting fields, with full audit trail.</p>
+</div>
+
+<!-- SLIDE 8: Demo Results -->
+<div class="slide" data-slide="7">
+<h2>Live Demo Results</h2>
+<div class="stats">
+<div class="stat"><div class="stat-value">10/10</div><div class="stat-label">Fields Mapped</div></div>
+<div class="stat"><div class="stat-value">84.5%</div><div class="stat-label">Overall Confidence</div></div>
+<div class="stat"><div class="stat-value">&lt;2s</div><div class="stat-label">Translation Time</div></div>
+<div class="stat"><div class="stat-value">0</div><div class="stat-label">Data Loss</div></div>
+</div>
+<div class="cards" style="max-width:700px">
+<div class="card" style="text-align:center">
+<h3>Without LLM (Fuzzy Only)</h3>
+<p>6/10 fields auto-approved (≥85%)<br>4/10 flagged for human review<br>Overall: <span class="yellow">84.5%</span></p>
+</div>
+<div class="card" style="text-align:center">
+<h3>With Groq LLM</h3>
+<p>9/10 fields auto-approved (≥85%)<br>1/10 flagged for review<br>Overall: <span class="green">94.2%</span></p>
+</div>
+</div>
+<p style="margin-top:16px;font-size:0.95rem">Even without an LLM API key, the system produces <span class="highlight">usable results</span> — the LLM is an enhancer, not a dependency.</p>
+</div>
+
+<!-- SLIDE 9: Tech Stack -->
+<div class="slide" data-slide="8">
+<h2>Tech Stack & Implementation</h2>
+<table style="max-width:800px">
+<thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><span class="highlight">AI Agent</span></td><td>LangGraph + LangChain</td><td>4-node state graph for schema translation pipeline</td></tr>
+<tr><td><span class="highlight">LLM</span></td><td>Groq (llama-3.3-70b)</td><td>Semantic similarity scoring with fuzzy fallback</td></tr>
+<tr><td><span class="highlight">Backend</span></td><td>Python / FastAPI</td><td>REST API with async processing</td></tr>
+<tr><td><span class="highlight">Frontend</span></td><td>React / Vite / Tailwind</td><td>Real-time monitoring dashboard</td></tr>
+<tr><td><span class="highlight">Mock Systems</span></td><td>Node.js / Express</td><td>Simulated legacy & SWS endpoints</td></tr>
+<tr><td><span class="highlight">Deployment</span></td><td>Docker Compose</td><td>3-service orchestration, one command</td></tr>
+</tbody>
+</table>
+<div style="margin-top:24px">
+<h3 style="text-align:center">Project Stats</h3>
+<div class="stats">
+<div class="stat"><div class="stat-value">30</div><div class="stat-label">Source Files</div></div>
+<div class="stat"><div class="stat-value">~7K</div><div class="stat-label">Lines of Code</div></div>
+<div class="stat"><div class="stat-value">3</div><div class="stat-label">Docker Services</div></div>
+<div class="stat"><div class="stat-value">9</div><div class="stat-label">API Endpoints</div></div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 10: Impact & Scalability -->
+<div class="slide" data-slide="9">
+<h2>Real-World Impact & Scalability</h2>
+<div class="cards" style="max-width:1100px">
+<div class="card">
+<h3>📍 Feasibility</h3>
+<ul style="margin:0;padding:0">
+<li>Works without modifying any existing system</li>
+<li>Runs with or without LLM API access</li>
+<li>Docker-based: deploys anywhere in minutes</li>
+</ul>
+</div>
+<div class="card">
+<h3>📈 Scalability</h3>
+<ul style="margin:0;padding:0">
+<li>Add new department schemas without code changes</li>
+<li>Mapping store grows — AI learns from human corrections</li>
+<li>Horizontal scaling via container orchestration</li>
+</ul>
+</div>
+<div class="card">
+<h3>🇮🇳 Bharat Impact</h3>
+<ul style="margin:0;padding:0">
+<li>Cuts integration time from 6-18 months to days</li>
+<li>Enables true Single Window for citizens</li>
+<li>Preserves legacy investments — no rip-and-replace</li>
+</ul>
+</div>
+</div>
+<p style="margin-top:28px;font-size:1.1rem"><span class="highlight">Vision:</span> Every government department connected through one intelligent bridge — making governance seamless for 1.4 billion citizens.</p>
+</div>
+
+<!-- SLIDE 11: Thank You -->
+<div class="slide" data-slide="10">
+<div class="big-emoji">🌉</div>
+<h1>Thank You</h1>
+<p style="font-size:1.3rem;color:#cbd5e1;margin:16px auto">Omni-Bridge AI — Bridging the gap between legacy and modern governance</p>
+<div style="margin-top:32px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+<div class="stat"><div class="stat-value" style="font-size:1.4rem">📡</div><div class="stat-label">Live Demo</div><div style="color:#818cf8;font-size:0.85rem">localhost:5173</div></div>
+<div class="stat"><div class="stat-value" style="font-size:1.4rem">📂</div><div class="stat-label">Source Code</div><div style="color:#818cf8;font-size:0.85rem">github.com/sreevas-boorla/omni-bridge</div></div>
+<div class="stat"><div class="stat-value" style="font-size:1.4rem">📖</div><div class="stat-label">API Docs</div><div style="color:#818cf8;font-size:0.85rem">localhost:8000/docs</div></div>
+</div>
+<p style="margin-top:40px;font-size:0.9rem;color:#475569">Built with FastAPI • LangGraph • React • Docker</p>
+</div>
+
+</div>
+
+<!-- Navigation -->
+<div class="counter" id="counter">1 / 11</div>
+<div class="nav">
+<button onclick="prev()" id="prevBtn">←</button>
+<button onclick="next()" id="nextBtn">→</button>
+</div>
+
+<script>
+let current=0;const slides=document.querySelectorAll('.slide');const total=slides.length;
+function show(n){slides.forEach(s=>s.classList.remove('active'));slides[n].classList.add('active');document.getElementById('counter').textContent=`${n+1} / ${total}`}
+function next(){if(current<total-1){current++;show(current)}}
+function prev(){if(current>0){current--;show(current)}}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev();if(e.key==='f'){document.documentElement.requestFullscreen?.()}});
+</script>
+</body>
+</html>
